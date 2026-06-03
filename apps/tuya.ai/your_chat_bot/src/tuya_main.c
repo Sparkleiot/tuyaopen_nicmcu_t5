@@ -48,6 +48,10 @@
 #include "app_battery.h"
 #endif
 
+#if defined(ENABLE_APP_IR_LED) && (ENABLE_APP_IR_LED == 1)
+#include "app_ir_led.h"
+#endif
+
 #if defined(ENABLE_QRCODE) && (ENABLE_QRCODE == 1)
 #include "qrencode_print.h"
 #endif
@@ -369,6 +373,13 @@ void user_main(void)
     ret = app_battery_init();
     if (ret != OPRT_OK) {
         PR_ERR("app_battery_init failed");
+    }
+#endif
+
+#if defined(ENABLE_APP_IR_LED) && (ENABLE_APP_IR_LED == 1)
+    ret = app_ir_led_init();
+    if (ret != OPRT_OK) {
+        PR_ERR("app_ir_led_init failed");
     }
 #endif
 
