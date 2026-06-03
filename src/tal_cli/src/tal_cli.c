@@ -794,6 +794,7 @@ int tal_cli_cmd_register(const cli_cmd_t *cmd, uint8_t num)
  * @return Returns OPRT_OK if the CLI is successfully initialized, otherwise
  * returns an error code.
  */
+ 
 int tal_cli_init_with_uart(uint8_t uart_num)
 {
     int result = OPRT_OK;
@@ -841,6 +842,7 @@ __exit:
 
     return OPRT_COM_ERROR;
 }
+
 /**
  * @brief Initializes the CLI module.
  *
@@ -854,7 +856,7 @@ __exit:
 int tal_cli_init(void)
 {
     OPERATE_RET rt = OPRT_OK;
-    TUYA_CALL_ERR_RETURN(tal_cli_init_with_uart(TUYA_UART_NUM_0));
+    //TUYA_CALL_ERR_RETURN(tal_cli_init_with_uart(TUYA_UART_NUM_0));
 #if defined(ENABLE_SERIAL_CLI_CMD) && (ENABLE_SERIAL_CLI_CMD == 1)
     extern void tuya_app_cli_init(void);
     tuya_app_cli_init();
