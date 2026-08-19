@@ -8,6 +8,45 @@ config ENABLE_BATTERY
     bool "enable the battery module"
     default n
 
+config ENABLE_APP_IR_LED
+    bool "enable 24-key IR LED strip (P19 TX / P18 RX)"
+    default y
+    select ENABLE_IR
+
+config APP_IR_LED_ENABLE_TX
+    bool "enable IR NEC transmit (bit-bang on TX pin)"
+    depends on ENABLE_APP_IR_LED
+    default y
+
+config APP_IR_LED_ENABLE_RX
+    bool "enable IR NEC receive / learn (RX pin)"
+    depends on ENABLE_APP_IR_LED
+    default y
+
+config APP_IR_LED_TX_PIN
+    int "IR TX GPIO pin number (e.g. P19 -> 19)"
+    depends on ENABLE_APP_IR_LED
+    default 19
+    range 0 63
+
+config APP_IR_LED_RX_PIN
+    int "IR RX GPIO pin number (e.g. P18 -> 18)"
+    depends on ENABLE_APP_IR_LED
+    default 18
+    range 0 63
+
+config APP_IR_LED_RECV_TIMER
+    int "IR receive hardware timer index"
+    depends on ENABLE_APP_IR_LED && APP_IR_LED_ENABLE_RX
+    default 3
+    range 0 3
+
+config APP_IR_LED_KEY_INTERVAL_MS
+    int "TX key interval in milliseconds"
+    depends on ENABLE_APP_IR_LED && APP_IR_LED_ENABLE_TX
+    default 1500
+    range 500 10000
+
 rsource "../ai_components/Kconfig"
 rsource "src/display2/Kconfig"
 

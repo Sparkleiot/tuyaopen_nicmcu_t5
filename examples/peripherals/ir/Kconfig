@@ -5,10 +5,10 @@ menu "Application config"
         select ENABLE_IR
 
     config EXAMPLE_IR_ENABLE_NEC
-        bool "Enable NEC demo"
+        bool "Enable NEC 24-key remote demo"
         default y
         help
-          Enable the NEC demo.
+          Simulate a standard 24-key RGB LED strip IR remote (NEC TX).
 
     config EXAMPLE_IR_SEND_TIMER
         int "IR send timer"
@@ -25,16 +25,16 @@ menu "Application config"
           Select the timer for IR recv driver.
           
     config EXAMPLE_IR_TX_PIN
-        int "IR tx pin"
-        default 24
+        int "IR tx pin (GPIO number, e.g. P19 -> 19)"
+        default 19
         range 0 63
         help
-          Select the TX pin for IR driver.
+          IR transmitter GPIO. Default P19 for T5 board IR LED output.
 
     config EXAMPLE_IR_RX_PIN
-        int "IR rx pin"
+        int "IR rx pin (unused in 24-key TX demo)"
         default 26
         range 0 63
         help
-          Select the RX pin for IR driver.
+          IR receiver GPIO; not used when demo runs send-only on P19.
 endmenu

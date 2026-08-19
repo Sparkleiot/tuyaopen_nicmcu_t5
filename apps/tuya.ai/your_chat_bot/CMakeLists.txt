@@ -67,6 +67,10 @@ if (CONFIG_ENABLE_BATTERY STREQUAL "y")
     add_subdirectory(${APP_PATH}/src/battery)
 endif()
 
+if (CONFIG_ENABLE_APP_IR_LED STREQUAL "y")
+    add_subdirectory(${APP_PATH}/src/ir_led)
+endif()
+
 add_subdirectory(${APP_PATH}/../ai_components)
 
 endif()
